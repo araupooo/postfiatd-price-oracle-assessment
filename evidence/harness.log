@@ -1,0 +1,43 @@
+case=create result=ACCEPT oracle pairs=1 reserve_units=1
+case=update-price result=ACCEPT oracle pairs=1 reserve_units=1
+case=stale-update result=REJECT tecINVALID_UPDATE_TIME-stale
+case=future-update-time result=REJECT tecINVALID_UPDATE_TIME
+case=past-update-time result=REJECT tecINVALID_UPDATE_TIME
+case=empty-series result=REJECT temARRAY_EMPTY
+case=oversize-series result=REJECT temARRAY_TOO_LARGE
+case=same-asset-pair result=REJECT temMALFORMED-same-asset
+case=duplicate-pair result=REJECT temMALFORMED-duplicate-pair
+case=bad-scale result=REJECT temMALFORMED-scale
+case=delete-pair result=ACCEPT oracle pairs=1 reserve_units=1
+case=delete-missing-pair result=REJECT tecTOKEN_PAIR_NOT_FOUND
+case=create-missing-provider result=REJECT temMALFORMED-create-fields
+case=insufficient-reserve result=REJECT tecINSUFFICIENT_RESERVE
+case=delete-oracle result=ACCEPT oracle-deleted
+case=delete-missing-oracle result=REJECT tecNO_ENTRY
+case=amendment-gating-modelled result=ACCEPT price-oracle-amendment-modelled
+case=account-deletion-interaction-modelled result=ACCEPT oracle-owner-cleanup-modelled
+case=resource-exhaustion-max-series result=ACCEPT pairs=10
+case=shrunk-manifest missing=['report.md'] result=ABORT before-regeneration
+case=manifest-tamper recorded=5f5c1aa4350f9aa5df23b8c3d9b8c48354acad35001ebbd10904aef5e3fb62dd actual=6e942c13121f44d21b633b41d02d427c56d74bcfaea328670003efbd5be7709e result=ABORT before-regeneration
+result case=account-deletion-interaction-modelled final=ACCEPT oracle-owner-cleanup-modelled
+result case=amendment-gating-modelled final=ACCEPT price-oracle-amendment-modelled
+result case=bad-scale final=REJECT temMALFORMED-scale
+result case=create final=ACCEPT oracle pairs=1 reserve_units=1
+result case=create-missing-provider final=REJECT temMALFORMED-create-fields
+result case=delete-missing-oracle final=REJECT tecNO_ENTRY
+result case=delete-missing-pair final=REJECT tecTOKEN_PAIR_NOT_FOUND
+result case=delete-oracle final=ACCEPT oracle-deleted
+result case=delete-pair final=ACCEPT oracle pairs=1 reserve_units=1
+result case=duplicate-pair final=REJECT temMALFORMED-duplicate-pair
+result case=empty-series final=REJECT temARRAY_EMPTY
+result case=future-update-time final=REJECT tecINVALID_UPDATE_TIME
+result case=insufficient-reserve final=REJECT tecINSUFFICIENT_RESERVE
+result case=manifest-tamper final=ABORT before-regeneration
+result case=oversize-series final=REJECT temARRAY_TOO_LARGE
+result case=past-update-time final=REJECT tecINVALID_UPDATE_TIME
+result case=resource-exhaustion-max-series final=ACCEPT pairs=10
+result case=same-asset-pair final=REJECT temMALFORMED-same-asset
+result case=shrunk-manifest final=ABORT before-regeneration
+result case=stale-update final=REJECT tecINVALID_UPDATE_TIME-stale
+result case=update-price final=ACCEPT oracle pairs=1 reserve_units=1
+harness=PASS
